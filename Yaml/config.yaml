@@ -407,6 +407,11 @@ rules:
   # 番茄小说广告图片签名和素材 CDN，参考 https://github.com/your98k/Rule-Hub/blob/main/Stash/DragonRead.stoverride
   - 'DOMAIN-REGEX,^[a-z0-9-]+-ad-sign\.fqnovelpic\.com$,REJECT'
   - DOMAIN,lf-ad-ies.bytecdn.cn,REJECT
+  # 字节短视频广告素材，仅拦截上游确认的独立广告域名
+  - DOMAIN,p1-ad.bytecdn.cn,REJECT
+  - DOMAIN,p3-ad.bytecdn.cn,REJECT
+  - DOMAIN,p6-ad.bytecdn.cn,REJECT
+  - DOMAIN,p3-ad-sign.douyinpic.com,REJECT
   # 闲鱼开屏与淘宝广告上报，参考 Rule-Hub 的 Goofish 和 TaoBao 覆写
   - DOMAIN,iyes.youku.com,REJECT
   - DOMAIN,adashx.m.taobao.com,REJECT
