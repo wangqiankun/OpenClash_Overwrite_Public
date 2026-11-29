@@ -402,8 +402,8 @@ rules:
   - RULE-SET,Myself_Crypto_Domain,Crypto
   - RULE-SET,Myself_Direct_IP,直接连接,no-resolve
   # 拦截规则（保留轻量高命中广告与追踪规则集，移除 2.2MB 全量超集降低内存占用与误杀）
-  # 番茄小说阅读广告素材，参考 https://github.com/xiaolei7172/ADS
-  - 'DOMAIN-REGEX,^v[0-9]+(-[a-z0-9]+)*-reading-ad\.qznovelvod\.com$,广告策略'
+  # 番茄小说阅读广告素材独立拦截，参考 https://github.com/xiaolei7172/ADS
+  - 'DOMAIN-REGEX,^v[0-9]+(-[a-z0-9]+)*-reading-ad\.qznovelvod\.com$,REJECT'
   - RULE-SET,Tracking,广告策略
   - RULE-SET,AdvertisingCN,广告策略
   #  - ; 2026-10-10 测试使用udp，关闭这个这个选项
