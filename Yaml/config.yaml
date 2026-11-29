@@ -198,6 +198,13 @@ dns:
     - 223.5.5.5
   # 国内、苹果国内 CDN、私有与自定义直连规则在 DNS 阶段使用国内 IP-DoH，避免引导解析开销与海外 CDN 绕行。
   nameserver-policy:
+    # 抖音独立广告素材返回 NXDOMAIN，避免解析为国内真实 IP 后绕过分流。
+    "p3-ad-aweme.byteimg.com":
+      - "rcode://name_error"
+    "p6-ad-aweme.byteimg.com":
+      - "rcode://name_error"
+    "p3-ad-sign.douyinpic.com":
+      - "rcode://name_error"
     "rule-set:China,AppleCN,Private,Myself_Direct_Domain":
       - "https://223.5.5.5/dns-query#直接连接"
       - "https://1.12.12.12/dns-query#直接连接"
@@ -411,6 +418,9 @@ rules:
   - DOMAIN,p1-ad.bytecdn.cn,REJECT
   - DOMAIN,p3-ad.bytecdn.cn,REJECT
   - DOMAIN,p6-ad.bytecdn.cn,REJECT
+  # 抖音独立广告图片与签名域名，参考 https://github.com/xiaolei7172/ADS
+  - DOMAIN,p3-ad-aweme.byteimg.com,REJECT
+  - DOMAIN,p6-ad-aweme.byteimg.com,REJECT
   - DOMAIN,p3-ad-sign.douyinpic.com,REJECT
   # 闲鱼开屏与淘宝广告上报，参考 Rule-Hub 的 Goofish 和 TaoBao 覆写
   - DOMAIN,iyes.youku.com,REJECT
