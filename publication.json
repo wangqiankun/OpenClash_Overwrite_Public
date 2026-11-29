@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "source_revision": "58147b5ee6a9d262064be6dac64ff433bebc8186",
+  "source_revision": "20d412e78f4318acaa957f7042a52a4a7c9da08d",
   "files": {
-    "Yaml/config.yaml": "0a82e41d4f4d839cfd86cce2faf2170809910b037c93e4e57ecc438fdf3a6b09",
+    "Yaml/config.yaml": "f89373add47cc1565231f3c27a5ce3556d190dfbfd909a2136d9eeda92e35f49",
     "Overwrite/overwrite.conf": "a5360c3b369caed81602ee65fefa5a4154b64201211ee3f5074cc1c0c94fa21a",
     "Rules/Myself_AI_Domain.list": "dfa1ae420ba9443561afb0ee8300d9e08d3ea501a5e983814f080d34ac6ac079",
     "Rules/Myself_Crypto_Domain.list": "3ea93bfe3791fc3ebd5adb902ea97801b1908de3d236a0b3a81603ba92c80a82",

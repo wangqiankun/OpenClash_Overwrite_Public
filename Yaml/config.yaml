@@ -407,6 +407,13 @@ rules:
   # 番茄小说广告图片签名和素材 CDN，参考 https://github.com/your98k/Rule-Hub/blob/main/Stash/DragonRead.stoverride
   - 'DOMAIN-REGEX,^[a-z0-9-]+-ad-sign\.fqnovelpic\.com$,REJECT'
   - DOMAIN,lf-ad-ies.bytecdn.cn,REJECT
+  # 闲鱼开屏与淘宝广告上报，参考 Rule-Hub 的 Goofish 和 TaoBao 覆写
+  - DOMAIN,iyes.youku.com,REJECT
+  - DOMAIN,adashx.m.taobao.com,REJECT
+  - DOMAIN,h-adashx.ut.taobao.com,REJECT
+  # 穿山甲广告 SDK 与 QQ 音乐广告备用接口，参考 Rule-Hub 的 KeliBlockAdvertisers 覆写
+  - DOMAIN-SUFFIX,pangle.io,REJECT
+  - DOMAIN,tmeadbak.y.qq.com,REJECT
   - RULE-SET,Tracking,广告策略
   - RULE-SET,AdvertisingCN,广告策略
   #  - ; 2026-10-10 测试使用udp，关闭这个这个选项
