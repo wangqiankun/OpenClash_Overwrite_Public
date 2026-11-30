@@ -408,27 +408,8 @@ rules:
   - RULE-SET,Myself_IP_Detection,网络测试
   - RULE-SET,Myself_Crypto_Domain,Crypto
   - RULE-SET,Myself_Direct_IP,直接连接,no-resolve
-  # 拦截规则（保留轻量高命中广告与追踪规则集，移除 2.2MB 全量超集降低内存占用与误杀）
-  # 番茄小说阅读广告素材独立拦截，参考 https://github.com/xiaolei7172/ADS
-  - 'DOMAIN-REGEX,^v[0-9]+(-[a-z0-9]+)*-reading-ad\.qznovelvod\.com$,REJECT'
-  # 番茄小说广告图片签名和素材 CDN，参考 https://github.com/your98k/Rule-Hub/blob/main/Stash/DragonRead.stoverride
-  - 'DOMAIN-REGEX,^[a-z0-9-]+-ad-sign\.fqnovelpic\.com$,REJECT'
-  - DOMAIN,lf-ad-ies.bytecdn.cn,REJECT
-  # 字节短视频广告素材，仅拦截上游确认的独立广告域名
-  - DOMAIN,p1-ad.bytecdn.cn,REJECT
-  - DOMAIN,p3-ad.bytecdn.cn,REJECT
-  - DOMAIN,p6-ad.bytecdn.cn,REJECT
-  # 抖音独立广告图片与签名域名，参考 https://github.com/xiaolei7172/ADS
-  - DOMAIN,p3-ad-aweme.byteimg.com,REJECT
-  - DOMAIN,p6-ad-aweme.byteimg.com,REJECT
-  - DOMAIN,p3-ad-sign.douyinpic.com,REJECT
-  # 闲鱼开屏与淘宝广告上报，参考 Rule-Hub 的 Goofish 和 TaoBao 覆写
-  - DOMAIN,iyes.youku.com,REJECT
-  - DOMAIN,adashx.m.taobao.com,REJECT
-  - DOMAIN,h-adashx.ut.taobao.com,REJECT
-  # 穿山甲广告 SDK 与 QQ 音乐广告备用接口，参考 Rule-Hub 的 KeliBlockAdvertisers 覆写
-  - DOMAIN-SUFFIX,pangle.io,REJECT
-  - DOMAIN,tmeadbak.y.qq.com,REJECT
+  # 广告规则细则独立维护；保留轻量高命中规则集，避免加载全量超集。
+  - RULE-SET,AdvertisingCustom,广告策略
   - RULE-SET,Tracking,广告策略
   - RULE-SET,AdvertisingCN,广告策略
   #  - ; 2026-10-10 测试使用udp，关闭这个这个选项
@@ -485,6 +466,7 @@ BehaviorIPText: &BehaviorIPText { type: http, behavior: ipcidr, format: text, in
 # 规则提供者
 rule-providers:
   # 域名规则
+  AdvertisingCustom: { type: http, behavior: classical, format: text, interval: 86400, url: "https://gh-proxy.991886.xyz/https://raw.githubusercontent.com/wangqiankun/OpenClash_Overwrite_Public/refs/heads/main/Rules/AdvertisingCustom.list" }
   Tracking: { <<: *BehaviorDN, url: "https://gh-proxy.991886.xyz/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.mrs" }
   AdvertisingCN: { <<: *BehaviorDN, url: "https://gh-proxy.991886.xyz/https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockmihomolite.mrs" }
   Private: { <<: *BehaviorDN, url: "https://gh-proxy.991886.xyz/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs" }

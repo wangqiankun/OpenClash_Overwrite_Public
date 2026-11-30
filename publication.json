@@ -1,9 +1,10 @@
 {
   "version": 1,
-  "source_revision": "4e9e19d2d0e597ca5b6f38576de2d7e6db30d5ff",
+  "source_revision": "1804bd638cdb574c9d5d26fae16df2af19c80c9b",
   "files": {
-    "Yaml/config.yaml": "2ebd4d89638624d4ddf08b6be79e3ab6a576a10c4da23f9cbd28ae9b0ff9365d",
+    "Yaml/config.yaml": "da8968c747d90f6437310691a7e4ca1189a8f625ad0bdcc592f634b93e365682",
     "Overwrite/overwrite.conf": "a5360c3b369caed81602ee65fefa5a4154b64201211ee3f5074cc1c0c94fa21a",
+    "Rules/AdvertisingCustom.list": "35ce0381568831a3a09445373dfc508e99af35691ea715c8a57193d2151d0477",
     "Rules/Myself_AI_Domain.list": "dfa1ae420ba9443561afb0ee8300d9e08d3ea501a5e983814f080d34ac6ac079",
     "Rules/Myself_Crypto_Domain.list": "3ea93bfe3791fc3ebd5adb902ea97801b1908de3d236a0b3a81603ba92c80a82",
     "Rules/Myself_Direct_Domain.list": "eaf5c1842a4e526e6aeb1cfd10032d428a3e806cccbb694cc0ca00fe10e0ce85",

@@ -1,0 +1,20 @@
+# 番茄小说阅读广告素材独立拦截，参考 https://github.com/xiaolei7172/ADS
+DOMAIN-REGEX,^v[0-9]+(-[a-z0-9]+)*-reading-ad\.qznovelvod\.com$
+# 番茄小说广告图片签名和素材 CDN，参考 https://github.com/your98k/Rule-Hub/blob/main/Stash/DragonRead.stoverride
+DOMAIN-REGEX,^[a-z0-9-]+-ad-sign\.fqnovelpic\.com$
+DOMAIN,lf-ad-ies.bytecdn.cn
+# 字节短视频广告素材，仅拦截上游确认的独立广告域名
+DOMAIN,p1-ad.bytecdn.cn
+DOMAIN,p3-ad.bytecdn.cn
+DOMAIN,p6-ad.bytecdn.cn
+# 抖音独立广告图片与签名域名，参考 https://github.com/xiaolei7172/ADS
+DOMAIN,p3-ad-aweme.byteimg.com
+DOMAIN,p6-ad-aweme.byteimg.com
+DOMAIN,p3-ad-sign.douyinpic.com
+# 闲鱼开屏与淘宝广告上报，参考 Rule-Hub 的 Goofish 和 TaoBao 覆写
+DOMAIN,iyes.youku.com
+DOMAIN,adashx.m.taobao.com
+DOMAIN,h-adashx.ut.taobao.com
+# 穿山甲广告 SDK 与 QQ 音乐广告备用接口，参考 Rule-Hub 的 KeliBlockAdvertisers 覆写
+DOMAIN-SUFFIX,pangle.io
+DOMAIN,tmeadbak.y.qq.com
