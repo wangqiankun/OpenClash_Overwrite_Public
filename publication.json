@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source_revision": "95caceff31b694dbb082bc6d24aa0be2a69f5adb",
+  "source_revision": "ee2074f74c8fc291e0512a140663b42c97f53ebf",
   "files": {
     "Yaml/config.yaml": "da8968c747d90f6437310691a7e4ca1189a8f625ad0bdcc592f634b93e365682",
     "Overwrite/overwrite.conf": "a5360c3b369caed81602ee65fefa5a4154b64201211ee3f5074cc1c0c94fa21a",
@@ -13,6 +13,6 @@
     "Rules/Myself_Emby_Domain.list": "a67305a527a706998d3b9336567df5aa5fd1d583b685273f9f46a06b3383663b",
     "Rules/Myself_IP_Detection.list": "f02bce8b0c91d74dcc208cf12308fa76f09ed3460ae0b1a4d4f367f1768644bd",
     "Rules/Myself_Proxy_Domain.list": "2b90742b9ab78b4eb2d9522c978307cace75d23e31d1118cbc53608a5515f23e",
-    "Scripts/stash-traffic-collector.js": "ebd0d658967ab665499ebedfce902db3ee4b85d7cc96c29182b83778c3552bd2"
+    "Scripts/stash-traffic-collector.js": "4012f92bdeccc4c6185da315e5c16e73847dd708d64952af2ccac3c29753c8c3"
   }
 }
