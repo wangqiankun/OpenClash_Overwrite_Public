@@ -334,6 +334,8 @@ proxy-groups: #!replace
   # ==================== 功能策略组 ====================
   - { name: 网络测试,     type: select, include-all: true, filter: *FilterAL, icon: "https://github.com/Koolson/Qure/raw/master/IconSet/Color/Speedtest.png" }
   - { name: 广告策略,     type: select, proxies: [ REJECT, 默认代理, 直接连接 ], icon: "https://github.com/Koolson/Qure/raw/master/IconSet/Color/AdBlack.png" }
+  # 下载规则共用一个手动策略组，默认沿用流量节点出口。
+  - { name: 下载,         type: select, proxies: [ 流量节点, 默认代理, 直接连接 ] }
   #  - { name: 抖快书定位,   type: select, proxies: [ 直接连接, 香港策略, 狮城策略, 日本策略, 美国策略 ], icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Null_Nation.png }
 
   # ==================== 媒体服务 ====================
@@ -402,7 +404,7 @@ rules:
   - DOMAIN,proof.ovh.net,网络测试
   # Firebase Analytics 与 Google Tag Manager 上报走谷歌服务，避免被后续拦截规则拒绝。
   - RULE-SET,Myself_Direct_Domain,直接连接
-  - RULE-SET,Myself_Download_Domain,流量节点
+  - RULE-SET,Myself_Download_Domain,下载
   - RULE-SET,Myself_AI_Domain,AI
   - RULE-SET,Myself_Proxy_Domain,国外流量
   - RULE-SET,Myself_Emby_Domain,Emby
@@ -422,7 +424,7 @@ rules:
   - RULE-SET,Private,直接连接
   - RULE-SET,China,直接连接
   - RULE-SET,XPTV,直接连接
-  - RULE-SET,Download,直接连接
+  - RULE-SET,Download,下载
   - RULE-SET,AppleCN,直接连接
   - RULE-SET,category-ai,AI
   - DOMAIN-KEYWORD,speedtest,网络测试
