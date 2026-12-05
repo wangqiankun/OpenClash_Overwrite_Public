@@ -12,7 +12,7 @@ proxy-providers:
     health-check:
       enable: true
       interval: 600
-      url: https://www.gstatic.com/generate_204
+      url: https://cp.cloudflare.com/generate_204
     override:
       skip-cert-verify: true
       udp: true
@@ -398,6 +398,7 @@ rules:
   - AND,((IP-CIDR,38.207.171.182/32,no-resolve),(DST-PORT,22),(NETWORK,TCP)),直接连接
   # 测速专用域名分流至网络测试策略组，供端到端体感测速安全隔离
   - DOMAIN,speed.cloudflare.com,网络测试
+  - DOMAIN,cp.cloudflare.com,网络测试
   - DOMAIN,proof.ovh.net,网络测试
   # Firebase Analytics 与 Google Tag Manager 上报走谷歌服务，避免被后续拦截规则拒绝。
   - RULE-SET,Myself_Direct_Domain,直接连接
