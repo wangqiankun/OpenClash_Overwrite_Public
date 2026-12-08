@@ -388,8 +388,8 @@ proxy-groups: #!replace
   - { name: 美国自动,     <<: *BaseUT, include-all: true, filter: *FilterUS, icon: "https://github.com/Koolson/Qure/raw/master/IconSet/Color/Auto.png" }
   - { name: 美国自动LXY,    <<: *BaseUT, include-all: true, filter: *FilterUSLXY, icon: "https://github.com/Koolson/Qure/raw/master/IconSet/Color/Auto.png" }
   - { name: 美国自动Bocchi, <<: *BaseUT, include-all: true, filter: *FilterUSBocchi, icon: "https://github.com/Koolson/Qure/raw/master/IconSet/Color/Auto.png" }
-  # 流量节点按指定优先级故障转移，恢复健康后自动回切至更高优先级节点。
-  - { name: 流量节点自动, <<: *BaseFB, interval: 300, lazy: true, max-failed-times: 1, timeout: 2000, expected-status: 204, include-all: true, filter: *FilterTrafficAuto, icon: "https://github.com/Koolson/Qure/raw/master/IconSet/Color/Auto.png" }
+  # 流量节点按指定优先级故障转移，恢复健康后自动回切至更高优先级节点；放宽超时与连续失败次数，减少跨境链路单次 SYN 抖动误判。
+  - { name: 流量节点自动, <<: *BaseFB, interval: 300, lazy: true, max-failed-times: 2, timeout: 4000, expected-status: 204, include-all: true, filter: *FilterTrafficAuto, icon: "https://github.com/Koolson/Qure/raw/master/IconSet/Color/Auto.png" }
 
 # ==================== 规则路由 ====================
 # 备注：优先走 rules 里从上到下第一个命中的策略。
