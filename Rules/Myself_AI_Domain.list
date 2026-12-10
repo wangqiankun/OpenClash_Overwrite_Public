@@ -67,3 +67,16 @@ DOMAIN,cloudcode-pa.googleapis.com
 DOMAIN,jetski-webchannel.googleapis.com
 DOMAIN,aicode.googleapis.com
 DOMAIN,businessaicode.googleapis.com
+
+# Meta AI / Muse（包含 Meta 登录认证及 Facebook 体系，避免美港出口割裂与香港机场 IP 误判深圳）
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,meta.com
+DOMAIN-SUFFIX,metaaiusercontent.com
+DOMAIN-SUFFIX,ecto1usercontent.com
+DOMAIN-SUFFIX,meta-agents-apps.workers.dev
+DOMAIN-SUFFIX,facebook.com
+DOMAIN-SUFFIX,fbcdn.net
+DOMAIN-SUFFIX,fbsbx.com
+DOMAIN-SUFFIX,facebook.net
+DOMAIN-SUFFIX,messenger.com
