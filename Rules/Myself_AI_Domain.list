@@ -62,6 +62,7 @@ IP-ASN,399358,no-resolve
 # Antigravity API / CLI 域名
 DOMAIN-SUFFIX,antigravity.google.com
 DOMAIN-SUFFIX,antigravity.google
+DOMAIN,www.googleapis.com
 DOMAIN,daily-cloudcode-pa.googleapis.com
 DOMAIN,cloudcode-pa.googleapis.com
 DOMAIN,jetski-webchannel.googleapis.com
