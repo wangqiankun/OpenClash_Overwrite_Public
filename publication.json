@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "source_revision": "837472977f10300a297698db0f1484fa2f56ec92",
+  "source_revision": "bd3991ae25ac337f2d0b38ceb462c2d7e6be7787",
   "files": {
-    "Yaml/config.yaml": "1acdf73b7d3b302736c55c9ba549902e45308cbda7d273cf9974e3c293d2558d",
+    "Yaml/config.yaml": "bc9d7111e0cf84f3a6289d68c50a41223a3a80b5a8ee0185b38a4c432f03a933",
     "Overwrite/overwrite.conf": "bcc0b4653d78e3384c52a25e5df141e5ac07684299d680315e206448157a986e",
     "Rules/AdvertisingCustom.list": "35ce0381568831a3a09445373dfc508e99af35691ea715c8a57193d2151d0477",
     "Rules/Myself_AI_Domain.list": "2ce7f5a4757b1660bca3e3951b30aac9bf784adc19b79d253164ec7ae3bb4b34",
