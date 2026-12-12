@@ -401,6 +401,9 @@ rules:
   - SRC-IP-CIDR,192.168.31.11/32,直接连接
   # 指定远程主机 SSH 直连放行（从办公软路由本地自定义规则迁入仓库统一管控）
   - AND,((IP-CIDR,38.207.171.182/32,no-resolve),(DST-PORT,22),(NETWORK,TCP)),直接连接
+  # 办公探针在 VM 内固定代理出口，只放行到这两个节点的外层 TCP 连接，避免二次代理。
+  - AND,((SRC-IP-CIDR,192.168.31.12/32),(NETWORK,TCP),(DST-PORT,443),(OR,((DOMAIN,ppflight-us.991886.xyz),(IP-CIDR,68.164.91.6/32,no-resolve)))),直接连接
+  - AND,((SRC-IP-CIDR,192.168.31.12/32),(NETWORK,TCP),(DST-PORT,443),(OR,((DOMAIN,taxi-us.991886.xyz),(IP-CIDR,188.255.206.66/32,no-resolve)))),直接连接
   # 测速专用域名分流至网络测试策略组，供端到端体感测速安全隔离
   - DOMAIN,speed.cloudflare.com,网络测试
   - DOMAIN,cp.cloudflare.com,网络测试
