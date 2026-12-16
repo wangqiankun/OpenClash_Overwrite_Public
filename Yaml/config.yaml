@@ -263,26 +263,26 @@ dns:
 
 
 # 节点筛选正则表达式 - 基于地理位置和关键词过滤（支持中括号标签 [HK]、[AI] 等，同时向后兼容常规关键词）
-# 地区通用过滤器排除已拆分到 LXY、Bocchi 自动组的节点及隐形自建标签(\x{2060})，避免重复显示或误入机场测速组。
-FilterHK: &FilterHK '^(?=.*(?i)(\[HK\]|港|🇭🇰|HK|Hong|HKG))(?!.*(?i)(\[LXY\]|\[Bocchi\]|LXY|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\x{2060})).*$'
-FilterHKFlower: &FilterHKFlower '^(?=.*(?i)(\[HK\]|港|🇭🇰|HK|Hong|HKG))(?=.*(?i)(\[Flower\]|Flower))(?!.*(?i)(\[LXY\]|\[Bocchi\]|LXY|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\x{2060}|Test)).*$'
-FilterHKLXY: &FilterHKLXY '^(?=.*(?i)(\[HK\]|港|🇭🇰|HK|Hong|HKG))(?=.*(?i)(\[LXY\]|LXY))(?!.*(?i)(\[Bocchi\]|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\x{2060})).*$'
-FilterHKBocchi: &FilterHKBocchi '^(?=.*(?i)(\[HK\]|港|🇭🇰|HK|Hong|HKG))(?=.*(?i)(\[Bocchi\]|Bocchi))(?!.*(?i)(\[LXY\]|LXY|排除1|排除2|落地|微林|5x|ix|中转|自建|\x{2060})).*$'
-FilterSG: &FilterSG '^(?=.*(?i)(\[SG\]|坡|🇸🇬|SG|Sing|SIN|XSP))(?!.*(?i)(\[LXY\]|\[Bocchi\]|LXY|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\x{2060})).*$'
-FilterSGLXY: &FilterSGLXY '^(?=.*(?i)(\[SG\]|坡|🇸🇬|SG|Sing|SIN|XSP))(?=.*(?i)(\[LXY\]|LXY))(?!.*(?i)(\[Bocchi\]|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\x{2060})).*$'
-FilterSGBocchi: &FilterSGBocchi '^(?=.*(?i)(\[SG\]|坡|🇸🇬|SG|Sing|SIN|XSP))(?=.*(?i)(\[Bocchi\]|Bocchi))(?!.*(?i)(\[LXY\]|LXY|排除1|排除2|落地|微林|5x|ix|中转|自建|\x{2060})).*$'
-FilterJP: &FilterJP '^(?=.*(?i)(\[JP\]|日|🇯🇵|JP|Japan|NRT|HND|KIX|CTS|FUK))(?!.*(?i)(\[LXY\]|\[Bocchi\]|LXY|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\x{2060})).*$'
-FilterJPLXY: &FilterJPLXY '^(?=.*(?i)(\[JP\]|日|🇯🇵|JP|Japan|NRT|HND|KIX|CTS|FUK))(?=.*(?i)(\[LXY\]|LXY))(?!.*(?i)(\[Bocchi\]|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\x{2060})).*$'
-FilterJPBocchi: &FilterJPBocchi '^(?=.*(?i)(\[JP\]|日|🇯🇵|JP|Japan|NRT|HND|KIX|CTS|FUK))(?=.*(?i)(\[Bocchi\]|Bocchi))(?!.*(?i)(\[LXY\]|LXY|排除1|排除2|落地|微林|5x|ix|中转|自建|\x{2060})).*$'
-FilterUS: &FilterUS '^(?=.*(?i)(\[US\]|美|🇺🇸|US|USA|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD))(?!.*(?i)(\[LXY\]|\[Bocchi\]|LXY|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\x{2060})).*$'
-FilterUSLXY: &FilterUSLXY '^(?=.*(?i)(\[US\]|美|🇺🇸|US|USA|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD))(?=.*(?i)(\[LXY\]|LXY))(?!.*(?i)(\[Bocchi\]|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\x{2060})).*$'
-FilterUSBocchi: &FilterUSBocchi '^(?=.*(?i)(\[US\]|美|🇺🇸|US|USA|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD))(?=.*(?i)(\[Bocchi\]|Bocchi))(?!.*(?i)(\[LXY\]|LXY|排除1|排除2|落地|微林|5x|ix|中转|自建|\x{2060})).*$'
+# 地区通用过滤器排除已拆分到 LXY、Bocchi 自动组的节点及自建/前置标签（含可见标签与零宽隐形标签 \x{2060}/\x{2061}），避免重复显示或误入机场测速组。
+FilterHK: &FilterHK '^(?=.*(?i)(\[HK\]|港|🇭🇰|HK|Hong|HKG))(?!.*(?i)(\[LXY\]|\[Bocchi\]|LXY|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\[Self\]|前置|\[Relay\]|\x{2060}|\x{2061})).*$'
+FilterHKFlower: &FilterHKFlower '^(?=.*(?i)(\[HK\]|港|🇭🇰|HK|Hong|HKG))(?=.*(?i)(\[Flower\]|Flower))(?!.*(?i)(\[LXY\]|\[Bocchi\]|LXY|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\[Self\]|前置|\[Relay\]|\x{2060}|\x{2061}|Test)).*$'
+FilterHKLXY: &FilterHKLXY '^(?=.*(?i)(\[HK\]|港|🇭🇰|HK|Hong|HKG))(?=.*(?i)(\[LXY\]|LXY))(?!.*(?i)(\[Bocchi\]|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\[Self\]|前置|\[Relay\]|\x{2060}|\x{2061})).*$'
+FilterHKBocchi: &FilterHKBocchi '^(?=.*(?i)(\[HK\]|港|🇭🇰|HK|Hong|HKG))(?=.*(?i)(\[Bocchi\]|Bocchi))(?!.*(?i)(\[LXY\]|LXY|排除1|排除2|落地|微林|5x|ix|中转|自建|\[Self\]|前置|\[Relay\]|\x{2060}|\x{2061})).*$'
+FilterSG: &FilterSG '^(?=.*(?i)(\[SG\]|坡|🇸🇬|SG|Sing|SIN|XSP))(?!.*(?i)(\[LXY\]|\[Bocchi\]|LXY|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\[Self\]|前置|\[Relay\]|\x{2060}|\x{2061})).*$'
+FilterSGLXY: &FilterSGLXY '^(?=.*(?i)(\[SG\]|坡|🇸🇬|SG|Sing|SIN|XSP))(?=.*(?i)(\[LXY\]|LXY))(?!.*(?i)(\[Bocchi\]|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\[Self\]|前置|\[Relay\]|\x{2060}|\x{2061})).*$'
+FilterSGBocchi: &FilterSGBocchi '^(?=.*(?i)(\[SG\]|坡|🇸🇬|SG|Sing|SIN|XSP))(?=.*(?i)(\[Bocchi\]|Bocchi))(?!.*(?i)(\[LXY\]|LXY|排除1|排除2|落地|微林|5x|ix|中转|自建|\[Self\]|前置|\[Relay\]|\x{2060}|\x{2061})).*$'
+FilterJP: &FilterJP '^(?=.*(?i)(\[JP\]|日|🇯🇵|JP|Japan|NRT|HND|KIX|CTS|FUK))(?!.*(?i)(\[LXY\]|\[Bocchi\]|LXY|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\[Self\]|前置|\[Relay\]|\x{2060}|\x{2061})).*$'
+FilterJPLXY: &FilterJPLXY '^(?=.*(?i)(\[JP\]|日|🇯🇵|JP|Japan|NRT|HND|KIX|CTS|FUK))(?=.*(?i)(\[LXY\]|LXY))(?!.*(?i)(\[Bocchi\]|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\[Self\]|前置|\[Relay\]|\x{2060}|\x{2061})).*$'
+FilterJPBocchi: &FilterJPBocchi '^(?=.*(?i)(\[JP\]|日|🇯🇵|JP|Japan|NRT|HND|KIX|CTS|FUK))(?=.*(?i)(\[Bocchi\]|Bocchi))(?!.*(?i)(\[LXY\]|LXY|排除1|排除2|落地|微林|5x|ix|中转|自建|\[Self\]|前置|\[Relay\]|\x{2060}|\x{2061})).*$'
+FilterUS: &FilterUS '^(?=.*(?i)(\[US\]|美|🇺🇸|US|USA|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD))(?!.*(?i)(\[LXY\]|\[Bocchi\]|LXY|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\[Self\]|前置|\[Relay\]|\x{2060}|\x{2061})).*$'
+FilterUSLXY: &FilterUSLXY '^(?=.*(?i)(\[US\]|美|🇺🇸|US|USA|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD))(?=.*(?i)(\[LXY\]|LXY))(?!.*(?i)(\[Bocchi\]|Bocchi|排除1|排除2|落地|微林|5x|ix|中转|自建|\[Self\]|前置|\[Relay\]|\x{2060}|\x{2061})).*$'
+FilterUSBocchi: &FilterUSBocchi '^(?=.*(?i)(\[US\]|美|🇺🇸|US|USA|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD))(?=.*(?i)(\[Bocchi\]|Bocchi))(?!.*(?i)(\[LXY\]|LXY|排除1|排除2|落地|微林|5x|ix|中转|自建|\[Self\]|前置|\[Relay\]|\x{2060}|\x{2061})).*$'
 FilterTrafficAuto: &FilterTrafficAuto '(?i)(\x{200c}|\[(Traffic|流量)\]|^(?=.*(实验性|实验|测试|Test|Traffic|流量))(?!.*(落地|微林|ix|中转)).*$)'
 FilterTraffic: &FilterTraffic '(?i)(\x{200c}|\[(Traffic|流量)\]|^(?=.*(实验性|实验|测试|Test|Traffic|流量|temp))(?!.*(落地|微林|ix|中转)).*$)'
 #FilterChainLanding: &FilterChainLanding '^(?=.*自建)(?=.*SG)(?!.*(测试|备用|Traffic|Test)).*$'
 # FilterOT = Filter Other，其他地区节点过滤器。
-# 翻译：Filter Other = 过滤其他；排除常见国家/地区关键词后，保留冷门或未归类节点。
-FilterOT: &FilterOT '^(?!.*(DIRECT|直接连接|美|港|坡|台|新|日|韩|奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇭🇰|🇼🇸|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇺🇸|🇬🇧|🇦🇹|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|HK|TW|SG|JP|KR|US|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW))'
+# 翻译：Filter Other = 过滤其他；排除常见国家/地区关键词与自建/前置节点后，保留冷门或未归类节点。
+FilterOT: &FilterOT '^(?!.*(DIRECT|直接连接|美|港|坡|台|新|日|韩|奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇭🇰|🇼🇸|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇺🇸|🇬🇧|🇦🇹|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|HK|TW|SG|JP|KR|US|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW|(?i:落地|微林|ix|中转|自建|\[Self\]|前置|\[Relay\])|\x{2060}|\x{2061}))'
 # FilterAL = Filter All，全部可用节点过滤器。
 # 翻译：Filter All = 过滤全部；排除订阅信息、官网、流量、到期等非节点条目。
 FilterAL: &FilterAL '^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|链式落地|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author))'
