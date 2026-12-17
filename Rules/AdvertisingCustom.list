@@ -18,3 +18,48 @@ DOMAIN,h-adashx.ut.taobao.com
 # 穿山甲广告 SDK 与 QQ 音乐广告备用接口，参考 Rule-Hub 的 KeliBlockAdvertisers 覆写
 DOMAIN-SUFFIX,pangle.io
 DOMAIN,tmeadbak.y.qq.com
+# 红果短剧去广告补充，参考 Rule-Hub HongGuo.stoverride、Tartarus2014 hgdj.lpx、laincat/Rules 与 abclq/home-dns-adblock
+# 红果自有广告域（保留主域名 hongguoduanju.com，仅拦截独立广告域）
+DOMAIN-SUFFIX,hongguoapp.com
+DOMAIN-SUFFIX,hongguosdk.com
+DOMAIN-KEYWORD,hongguo.ad
+# 穿山甲 / GroMore 广告 SDK 补充（常规 pangolin-sdk-toutiao.com 等已由 Tracking 覆盖）
+DOMAIN-REGEX,^([a-z0-9-]+\.)*pangolin-(sdk|dsp)-toutiao[0-9a-z-]*\.com$
+DOMAIN-SUFFIX,ad.pangolin.cn
+DOMAIN-SUFFIX,i18n-pglstatp.com
+DOMAIN-KEYWORD,ad-union-sdk
+# 红果短剧广告素材签名 CDN（正片签名走 -novel-sign.byteimg.com，此处仅拦截广告专属前缀）
+DOMAIN-REGEX,^p[0-9]+-ad-sign\.byteimg\.com$
+DOMAIN-REGEX,^p[0-9]+-mgsdk-sign\.byteimg\.com$
+DOMAIN-REGEX,^p[0-9]+-developer-sign\.bytemaimg\.com$
+DOMAIN-REGEX,^p[0-9]+-luckycat[a-z0-9-]*\.byteimg\.com$
+# 字节广告投放接口、小游戏广告、电商推广与直播广告日志
+DOMAIN,ads.zijieapi.com
+DOMAIN-REGEX,^ads[0-9]+-normal(-[a-z0-9]+)*\.zijieapi\.com$
+DOMAIN-REGEX,^minigame[0-9]+-normal(-[a-z0-9]+)*\.zijieapi\.com$
+DOMAIN-KEYWORD,live-player-log.zijieapi.com
+DOMAIN-KEYWORD,be-pack
+DOMAIN-REGEX,^ecom[0-9]+-normal(-[a-z0-9]+)*\.ecombdapi\.com$
+DOMAIN-REGEX,^ec[0-9]+-core(-[a-z0-9]+)*\.ecombdapi\.com$
+DOMAIN-REGEX,^isaas[0-9]+-normal(-[a-z0-9]+)*\.ecombdapi\.com$
+# 广告弹窗、落地页跳转与实测伪装随机子域广告 CDN
+DOMAIN,zlink.ugsdk.cn
+DOMAIN-SUFFIX,praisewindow.ugsdk.cn
+DOMAIN,praisewindow-sinfonlinea.ugsdk.cn
+DOMAIN-SUFFIX,chengzijianzhan.com
+DOMAIN,activity-ag.awemeughun.com
+DOMAIN,l2-toutiao-quic-ipv6-ml.gslb.ksyuncdn.com
+DOMAIN-SUFFIX,comfylink.com
+DOMAIN-SUFFIX,ndcpp.com
+DOMAIN-SUFFIX,ydycdn.com
+DOMAIN-SUFFIX,ydycdn.cn
+DOMAIN-SUFFIX,qrstuvwxyzab.com
+DOMAIN-SUFFIX,wuchuyun.com
+DOMAIN-SUFFIX,xinqiucc.com
+DOMAIN-SUFFIX,jomoxc.com
+DOMAIN-SUFFIX,wmzfylgdsz.com
+# 字节云监控与番茄/红果系埋点上报（避开风控 is.snssdk.com 与正常 api*-normal*.fqnovel.com）
+DOMAIN,mon.toutiaocloud.net
+DOMAIN,mon.toutiaocloud.com
+DOMAIN-REGEX,^(rt)?log[0-9]+-applog(-[a-z0-9]+)*\.fqnovel\.com$
+DOMAIN-REGEX,^(mon|log)[0-9]+-misc(-[a-z0-9]+)*\.fqnovel\.com$
