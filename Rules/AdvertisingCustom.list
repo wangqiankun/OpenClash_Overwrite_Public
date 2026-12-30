@@ -3,14 +3,10 @@ DOMAIN-REGEX,^v[0-9]+(-[a-z0-9]+)*-reading-ad\.qznovelvod\.com$
 # 番茄小说广告图片签名和素材 CDN，参考 https://github.com/your98k/Rule-Hub/blob/main/Stash/DragonRead.stoverride
 DOMAIN-REGEX,^[a-z0-9-]+-ad-sign\.fqnovelpic\.com$
 DOMAIN,lf-ad-ies.bytecdn.cn
-# 字节短视频广告素材，仅拦截上游确认的独立广告域名
-DOMAIN,p1-ad.bytecdn.cn
-DOMAIN,p3-ad.bytecdn.cn
-DOMAIN,p6-ad.bytecdn.cn
-# 抖音独立广告图片与签名域名，参考 https://github.com/xiaolei7172/ADS
-DOMAIN,p3-ad-aweme.byteimg.com
-DOMAIN,p6-ad-aweme.byteimg.com
-DOMAIN,p3-ad-sign.douyinpic.com
+# 字节短视频广告素材与抖音独立广告图片/签名域名（覆盖全数字分片），参考 https://github.com/xiaolei7172/ADS
+DOMAIN-REGEX,^p[0-9]+-ad\.bytecdn\.cn$
+DOMAIN-REGEX,^p[0-9]+-ad-aweme\.byteimg\.com$
+DOMAIN-REGEX,^p[0-9]+-ad-sign\.douyinpic\.com$
 # 闲鱼开屏与淘宝广告上报，参考 Rule-Hub 的 Goofish 和 TaoBao 覆写
 DOMAIN,iyes.youku.com
 DOMAIN,adashx.m.taobao.com
@@ -68,7 +64,7 @@ DOMAIN-REGEX,^(mon|log)[0-9]+-misc(-[a-z0-9]+)*\.fqnovel\.com$
 DOMAIN,dig.bdurl.net
 DOMAIN,dig.zjurl.cn
 DOMAIN-SUFFIX,httpdns.volcengineapi.com
-DOMAIN-REGEX,^tnc[0-9]+-(alisc1|aliec2)\.(zijieapi|snssdk|bytedance)\.com$
+DOMAIN-REGEX,^tnc[0-9]+-(alisc1|aliec2)\.(zijieapi|snssdk|bytedance|toutiaoapi)\.com$
 # 穿山甲 / 巨量 / 北极星激励变现与广告 API 补充
 DOMAIN-SUFFIX,pglstatp-toutiao.com
 DOMAIN-SUFFIX,pglstatp-toutiao-b.com
@@ -114,3 +110,30 @@ DOMAIN,toblog.ctobsnssdk.com
 DOMAIN,tobapplog.ctobsnssdk.com
 DOMAIN,toblog.volceapplog.com
 DOMAIN,apmplus.volces.com
+# 抖音广告平台、橙子建站落地页与激励活动素材补充（参考 xiaolei7172/ADS、217heidai 与 AWAvenue，并经 AliDNS DoH 核实存活）
+# 避开直播流签名 p*-webcast-sign.douyinpic.com、正常视频/封面、主 API、风控与 sso.oceanengine.com
+DOMAIN,ad.douyin.com
+DOMAIN-REGEX,^p[0-9]+-orange-sign\.byteimg\.com$
+DOMAIN-REGEX,^lf[0-9]+-luckycat\.byteug\.com$
+DOMAIN,ad.oceanengine.com
+DOMAIN,analytics.oceanengine.com
+DOMAIN,lf-event-manager.oceanengine.com
+DOMAIN-SUFFIX,chengzijianzhan.cn
+DOMAIN-SUFFIX,chengzijianzhan.cc
+DOMAIN-SUFFIX,chengzijianzhan.net
+DOMAIN-SUFFIX,chengzijianzhana.com
+DOMAIN-SUFFIX,chengzijianzhanb.com
+DOMAIN-SUFFIX,chengzixinyong.com
+DOMAIN-SUFFIX,awemeugsoul.com
+# 抖音日志埋点、监控与点击归因补充（避开 api.amemv.com、aweme.snssdk.com 与电商落地页 ecombdpage.com）
+DOMAIN,mcs.douyin.com
+DOMAIN,mon.amemv.com
+DOMAIN,log.amemv.com
+DOMAIN,logbk.amemv.com
+DOMAIN-REGEX,^(rt)?log[0-9]+-applog(-[a-z0-9]+)*\.amemv\.com$
+DOMAIN-REGEX,^(mon|log)[0-9]+-misc(-[a-z0-9]+)*\.amemv\.com$
+DOMAIN,log-klink.zijieapi.com
+DOMAIN,success.ctobsnssdk.com
+DOMAIN,toblog.tobsnssdk.com
+DOMAIN,tobapplog.tobsnssdk.com
+DOMAIN,klink.volceapplog.com
