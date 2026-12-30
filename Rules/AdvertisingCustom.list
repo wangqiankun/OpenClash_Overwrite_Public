@@ -63,3 +63,54 @@ DOMAIN,mon.toutiaocloud.net
 DOMAIN,mon.toutiaocloud.com
 DOMAIN-REGEX,^(rt)?log[0-9]+-applog(-[a-z0-9]+)*\.fqnovel\.com$
 DOMAIN-REGEX,^(mon|log)[0-9]+-misc(-[a-z0-9]+)*\.fqnovel\.com$
+# 红果短剧协议与 HTTPDNS 防绕过补充，参考 nethao/openwrt-shortdrama-adblock、huanglong6828/qx-filter-rules、Rule-Hub DragonRead v2.0 与 liidolidol/fanqie-hongguo-adblock
+# 内置 HTTPDNS 防绕过（避开业务配置域 tnc3-bjlgy.snssdk.com 与风控 is.snssdk.com）
+DOMAIN,dig.bdurl.net
+DOMAIN,dig.zjurl.cn
+DOMAIN-SUFFIX,httpdns.volcengineapi.com
+DOMAIN-REGEX,^tnc[0-9]+-(alisc1|aliec2)\.(zijieapi|snssdk|bytedance)\.com$
+# 穿山甲 / 巨量 / 北极星激励变现与广告 API 补充
+DOMAIN-SUFFIX,pglstatp-toutiao.com
+DOMAIN-SUFFIX,pglstatp-toutiao-b.com
+DOMAIN-SUFFIX,pglstatp-sdk-toutiao.com
+DOMAIN-SUFFIX,pglstatp-snssdk-toutiao.com
+DOMAIN-SUFFIX,panplayable-toutiao.com
+DOMAIN-SUFFIX,panplayable-toutiao-b.com
+DOMAIN-SUFFIX,csjplatform.com
+DOMAIN-SUFFIX,byteadverts.com
+DOMAIN-SUFFIX,byteactivity.com
+DOMAIN-SUFFIX,ad.pangle.cn
+DOMAIN-REGEX,^pangolin(-[a-z0-9]+)*\.snssdk\.com$
+DOMAIN,ad.zijieapi.com
+DOMAIN-REGEX,^ads[0-9]+-normal(-[a-z0-9]+)*\.(amemv|fqnovel|snssdk)\.com$
+DOMAIN-REGEX,^polaris[0-9]+-normal(-[a-z0-9]+)*\.zijieapi\.com$
+# 小游戏试玩广告（Ohayoo / mgsdk / Stark）与线索广告组件（仅拦广告子域，放行 dailygn.com 其他业务）
+DOMAIN-REGEX,^[a-z0-9-]+-mgsdk(-sign)?\.dailygn\.com$
+DOMAIN-REGEX,^[a-z0-9-]+-stark-cdn\.bdgp\.cc$
+DOMAIN-SUFFIX,ankltoken.com
+DOMAIN-SUFFIX,hbttl.cn
+DOMAIN-REGEX,^p[0-9]+-ad\.byteimg\.com$
+DOMAIN-REGEX,^p[0-9]+-developer\.bytemaimg\.com$
+DOMAIN-REGEX,^[a-z0-9-]+-ad\.ecombdimg\.com$
+DOMAIN-REGEX,^lf[0-9]*-leads-fe[a-z0-9-]*\.bytecdn\.com$
+# 商业化画像、短剧点击归因与第三方买量落地页/随机子域 CDN
+DOMAIN,ecomuser.snssdk.com
+DOMAIN-REGEX,^klink[0-9]*-[a-z0-9-]+\.(amemv|zijieapi|snssdk|fqnovel)\.com$
+DOMAIN-REGEX,^saveu[0-9]+-normal(-[a-z0-9]+)*\.(amemv|zijieapi|snssdk|fqnovel)\.com$
+DOMAIN-SUFFIX,quminglemei.com
+DOMAIN-SUFFIX,daztoutiao.cn
+DOMAIN-SUFFIX,zttapk.bscgslb.com
+DOMAIN-SUFFIX,yingt.fun
+DOMAIN-SUFFIX,qiezibenpao.com
+DOMAIN-SUFFIX,tianwenca.com
+DOMAIN-SUFFIX,sjxydc.com
+DOMAIN-SUFFIX,kzgrbpzgr.com
+DOMAIN-SUFFIX,z.123clouddrive.net
+DOMAIN,activity-zhendingtech.com
+# 字节广告分析与遥测上报补充（避开共享静态 CDN lf-cdn-tos.bytescm.com / sf3-ttcdn-tos.pstatp.com 与 mssdk 风控）
+DOMAIN-REGEX,^lf[0-9]*-analytics\.bytescm\.com$
+DOMAIN-SUFFIX,live-player-log-service.bytedance.com
+DOMAIN,toblog.ctobsnssdk.com
+DOMAIN,tobapplog.ctobsnssdk.com
+DOMAIN,toblog.volceapplog.com
+DOMAIN,apmplus.volces.com

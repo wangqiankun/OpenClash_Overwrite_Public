@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "source_revision": "0e338b89a0920d8aac83c3db667ae75befb8d363",
+  "source_revision": "ff1e35808d2bef93c13eed7eb83b9596f0484276",
   "files": {
-    "Yaml/config.yaml": "d656be3ed8cb33ae740494231901a6f6ec40558916231e94eb921d9a54ec7f39",
+    "Yaml/config.yaml": "e5f10fae70c6ca9c3c34a754c969141aef17880d9091ec97caf2faa28e09a21b",
     "Overwrite/overwrite.conf": "bcc0b4653d78e3384c52a25e5df141e5ac07684299d680315e206448157a986e",
-    "Rules/AdvertisingCustom.list": "815e44eee6148b5f7b754cc69a0e4977f07b44b4564ffa3fb8514893e6d0aa8d",
+    "Rules/AdvertisingCustom.list": "a3c9abb763b30c49d0350f6e4214799fb3d69be146ef4f0cddcf8edf28b25160",
     "Rules/Myself_AI_Domain.list": "2ce7f5a4757b1660bca3e3951b30aac9bf784adc19b79d253164ec7ae3bb4b34",
     "Rules/Myself_Crypto_Domain.list": "3ea93bfe3791fc3ebd5adb902ea97801b1908de3d236a0b3a81603ba92c80a82",
     "Rules/Myself_Direct_Domain.list": "eaf5c1842a4e526e6aeb1cfd10032d428a3e806cccbb694cc0ca00fe10e0ce85",
