@@ -62,9 +62,52 @@ DOMAIN-REGEX,^(mon|log)[0-9]+-misc(-[a-z0-9]+)*\.fqnovel\.com$
 # 红果短剧协议与 HTTPDNS 防绕过补充，参考 nethao/openwrt-shortdrama-adblock、huanglong6828/qx-filter-rules、Rule-Hub DragonRead v2.0 与 liidolidol/fanqie-hongguo-adblock
 # 内置 HTTPDNS 防绕过（避开业务配置域 tnc3-bjlgy.snssdk.com 与风控 is.snssdk.com）
 DOMAIN,dig.bdurl.net
+DOMAIN,dns.bdurl.net
+DOMAIN,dig-ec.bdurl.net
+DOMAIN,dig-edge-perf.byte008.com
 DOMAIN,dig.zjurl.cn
 DOMAIN-SUFFIX,httpdns.volcengineapi.com
 DOMAIN-REGEX,^tnc[0-9]+-(alisc1|aliec2)\.(zijieapi|snssdk|bytedance|toutiaoapi)\.com$
+# 火山引擎 / 字节 HTTPDNS 硬编码 IPv4 池（2026-12-31 家庭 192.168.3.155 实测直连 101.36.166.16 与 8.134.241.7，TLS SAN 含以下 36 个 /32 且均响应 /q?host=）
+# 2027-01-01 补充：dig.bdurl.net -> dig-edge-perf.byte008.com（111.6.247.67）与 dns.bdurl.net -> dig-ec.bdurl.net（101.132.183.92）
+IP-CIDR,111.6.247.67/32,no-resolve
+IP-CIDR,101.132.183.92/32,no-resolve
+IP-CIDR,8.129.43.221/32,no-resolve
+IP-CIDR,8.129.63.1/32,no-resolve
+IP-CIDR,8.129.65.198/32,no-resolve
+IP-CIDR,8.133.123.137/32,no-resolve
+IP-CIDR,8.133.123.138/32,no-resolve
+IP-CIDR,8.133.123.139/32,no-resolve
+IP-CIDR,8.133.123.140/32,no-resolve
+IP-CIDR,8.133.123.141/32,no-resolve
+IP-CIDR,8.133.123.144/32,no-resolve
+IP-CIDR,8.134.240.5/32,no-resolve
+IP-CIDR,8.134.240.7/32,no-resolve
+IP-CIDR,8.134.240.8/32,no-resolve
+IP-CIDR,8.134.240.36/32,no-resolve
+IP-CIDR,8.134.241.5/32,no-resolve
+IP-CIDR,8.134.241.6/32,no-resolve
+IP-CIDR,8.134.241.7/32,no-resolve
+IP-CIDR,8.134.241.67/32,no-resolve
+IP-CIDR,39.108.128.77/32,no-resolve
+IP-CIDR,47.106.84.116/32,no-resolve
+IP-CIDR,47.106.88.76/32,no-resolve
+IP-CIDR,47.106.91.205/32,no-resolve
+IP-CIDR,47.119.215.139/32,no-resolve
+IP-CIDR,47.119.215.140/32,no-resolve
+IP-CIDR,47.119.215.141/32,no-resolve
+IP-CIDR,101.36.166.16/32,no-resolve
+IP-CIDR,101.36.166.17/32,no-resolve
+IP-CIDR,101.36.166.18/32,no-resolve
+IP-CIDR,101.36.166.19/32,no-resolve
+IP-CIDR,101.132.174.146/32,no-resolve
+IP-CIDR,106.14.23.11/32,no-resolve
+IP-CIDR,120.78.189.22/32,no-resolve
+IP-CIDR,120.78.234.27/32,no-resolve
+IP-CIDR,139.196.208.61/32,no-resolve
+IP-CIDR,139.224.30.139/32,no-resolve
+IP-CIDR,139.224.56.191/32,no-resolve
+IP-CIDR,139.224.82.203/32,no-resolve
 # 穿山甲 / 巨量 / 北极星激励变现与广告 API 补充
 DOMAIN-SUFFIX,pglstatp-toutiao.com
 DOMAIN-SUFFIX,pglstatp-toutiao-b.com
@@ -79,10 +122,12 @@ DOMAIN-SUFFIX,ad.pangle.cn
 DOMAIN-REGEX,^pangolin(-[a-z0-9]+)*\.snssdk\.com$
 DOMAIN,ad.zijieapi.com
 DOMAIN-REGEX,^ads[0-9]+-normal(-[a-z0-9]+)*\.(amemv|fqnovel|snssdk)\.com$
+DOMAIN,polaris.zijieapi.com
 DOMAIN-REGEX,^polaris[0-9]+-normal(-[a-z0-9]+)*\.zijieapi\.com$
 # 小游戏试玩广告（Ohayoo / mgsdk / Stark）与线索广告组件（仅拦广告子域，放行 dailygn.com 其他业务）
 DOMAIN-REGEX,^[a-z0-9-]+-mgsdk(-sign)?\.dailygn\.com$
 DOMAIN-REGEX,^[a-z0-9-]+-stark-cdn\.bdgp\.cc$
+DOMAIN-SUFFIX,starkgame.zijieapi.com
 DOMAIN-SUFFIX,ankltoken.com
 DOMAIN-SUFFIX,hbttl.cn
 DOMAIN-REGEX,^p[0-9]+-ad\.byteimg\.com$
